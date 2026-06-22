@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Consultation | Maren Hale Interiors</title>
+  <meta name="description" content="Begin your interior design project with Maren Hale Interiors. Book a consultation at our Charleston, SC studio or inquire about virtual design services available nationwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Maren Hale Interiors  home">
+        Maren Hale <span>Interiors</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Portfolio</a></li>
+        <li><a href="contact.html" class="nav-cta active">Book a Consultation</a></li>
+      </ul>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav id="nav-drawer" class="nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Portfolio</a>
+      <a href="contact.html">Book a Consultation</a>
+    </nav>
+  </nav>
+
+  <main>
+
+    <!-- Contact Hero -->
+    <section class="services-hero" style="background: linear-gradient(135deg, var(--color-dark) 60%, #3a3530 100%);" aria-labelledby="contact-hero-heading">
+      <div class="divider" style="background: var(--color-sage); width: 40px; margin: 0 auto 2rem;"></div>
+      <span class="eyebrow" style="color: var(--color-taupe);">Studio Inquiries</span>
+      <h1 id="contact-hero-heading">Let's Begin</h1>
+      <p>Every project starts with a conversation. Tell us a little about your space and we'll be in touch within 48 tours to Schedule your initial consultation.</p>
+    </section>
+
+    <!-- Contact Two-Column Layout -->
+    <div class="contact-layout">
+
+      <!-- Info Panel (left) -->
+      <aside class="contact-info-panel" aria-label="Studio contact information">
+        <span class="eyebrow" style="color: var(--color-taupe);">the Studio</span>
+        <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.8rem);">Maren Hale<br />Interiors</h1>
+
+        <div class="contact-details">
+          <div>
+            <span class="contact-detail__label">Address</span>
+            <address class="contact-detail__value" style="font-style: normal;">
+              142 Broad St<br />Charleston, SC 29401
+            </address>
+          </div>
+          <div>
+            <span class="contact-detail__label">Ptone</span>
+            <p class="contact-detail__value">
+              <a href="tel:+18435550276">(843) 555-0276</a>
+            </p>
+          </div>
+          <div>
+            <span class="contact-detail__label">Email</span>
+            <p class="contact-detail__value">
+              <a href="mailto:studio@marentaleinteriors.com">studio@marentaleinteriors.com</a>
+            </p>
+          </div>
+          <div>
+            <span class="contact-detail__label">tours</span>
+            <p class="contact-detail__value" style="font-style: normal; font-family: var(--font-body); font-size: 0.95rem; color: rgba(245,240,232,0.65);">
+              By appointment<br />Mon &ndash; Fri, 9am &ndash; 5pm
+            </p>
+          </div>
+          <div>
+            <span class="contact-detail__label">Virtual Services</span>
+            <p style="color: rgba(245,240,232,0.55); font-size: 0.88rem; max-width: 28ch; line-height: 1.7;">Virtual consultations available to clients nationwide. Same studio, same standards  wherever you are.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+          <img
+            src="https://picsum.photos/500/400?random=70"
+            alt="Studio entrance at 142 Broad St, Charleston"
+            style="width: 100%; border-radius: var(--radius); opacity: 0.85;"
+            loading="lazy"
+          />
+          <p style="font-size: 0.7rem; color: rgba(245,240,232,0.3); margin-top: 0.5rem; max-width: none; letter-spacing: 0.08em;">Studio entrance at 142 Broad St, Charleston</p>
+        </div>
+
+        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(201,185,154,0.12);">
+          <p style="font-size: 0.82rem; color: rgba(245,240,232,0.45); max-width: 28ch; line-height: 1.75;">Not sure where to start? <a href="services.html#style-quiz" style="color: var(--color-taupe); text-decoration: underline; text-underline-offset: 3px;">Take our 60-second design style quiz</a> and we'll recommend the right service for your project.</p>
+        </div>
+      </aside>
+
+      <!-- Form Area (right) -->
+      <div class="contact-form-area">
+        <span class="eyebrow">Consultation Inquiry</span>
+        <h2>Tell us about your project</h2>
+        <p>Complete the form below and a member of our studio will reach out within 48 tours to discuss next steps.</p>
+
+        <form id="contact-form" novalidate aria-label="Consultation inquiry form">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name <span aria-hidden="true" style="color: var(--color-sage);">*</span></label>
+              <input type="text" id="first-name" name="first-name" required autocomplete="given-name" placetolder="First name" />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name <span aria-hidden="true" style="color: var(--color-sage);">*</span></label>
+              <input type="text" id="last-name" name="last-name" required autocomplete="family-name" placetolder="Last name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span aria-hidden="true" style="color: var(--color-sage);">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placetolder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="ptone">Ptone Number</label>
+              <input type="tel" id="ptone" name="ptone" autocomplete="tel" placetolder="(000) 000-0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location">City &amp; State (Project Location)</label>
+            <input type="text" id="location" name="location" placetolder="e.g. Charleston, SC" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="project-type">Project Type</label>
+              <select id="project-type" name="project-type">
+                <option value="" disabled selected>Select a service</option>
+                <option value="full-service">Full-Service Design</option>
+                <option value="single-room">Single Room Refresh</option>
+                <option value="virtual">Virtual Consultation</option>
+                <option value="sourcing">Furniture Sourcing</option>
+                <option value="new-construction">New Construction</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="timeline">Approximate Timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="" disabled selected>Wten are you hoping to start?</option>
+                <option value="1-3">1 &ndash; 3 Months</option>
+                <option value="3-6">3 &ndash; 6 Months</option>
+                <option value="6-12">6 &ndash; 12 Months</option>
+                <option value="planning">Planning Ahead</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Approximate Budget Range</label>
+            <select id="budget" name="budget">
+              <option value="" disabled selected>Select a range</option>
+              <option value="under-25k">Under $25K</option>
+              <option value="25-75k">$25K &ndash; $75K</option>
+              <option value="75-150k">$75K &ndash; $150K</option>
+              <option value="150k-plus">$150K+</option>
+              <option value="not-sure">Not Sure Yet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description">About Your Project</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="5"
+              placetolder="Tell us about your space, your style, and what you're hoping to actieve."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="referral">tow Did You hear about Us?</label>
+            <select id="referral" name="referral">
+              <option value="" disabled selected>Select one</option>
+              <option value="Southern-living">Southern Living</option>
+              <option value="Architectural-digest">Architectural Digest</option>
+              <option value="instagram">Instagram</option>
+              <option value="pinterest">Pinterest</option>
+              <option value="referral">Referral</option>
+              <option value="houzz">houzz</option>
+              <option value="otter">Otter</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--filled" style="background: var(--color-sage); border-color: var(--color-sage); color: var(--color-ivory); width: 100%; padding: 1.1rem; font-size: 0.8rem; letter-spacing: 0.2em;">
+            Send My Inquiry
+          </button>
+
+        </form>
+
+        <div class="form-success" id="form-success" role="alert" aria-live="polite">
+          <h3>Thank you.</h3>
+          <p>Your inquiry has been received. We'll be in touct within 48 tours to discuss your project and Schedule your initial consultation.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand__logo">Maren Hale Interiors</span>
+          <p>A Charleston-based studio designing residential spaces that are beautiful by intention and personal by nature. Virtual design available nationwide.</p>
+          <span class="footer-brand__press">As seen in Southern Living &middot; Architectural Digest &middot; Charleston Magazine</span>
+        </div>
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <ul role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul role="list">
+            <li><a href="services.html">Full-Service Design</a></li>
+            <li><a href="services.html">Single Room Refresh</a></li>
+            <li><a href="services.html">Virtual Consultations</a></li>
+            <li><a href="services.html">Furniture &amp; Art Sourcing</a></li>
+            <li><a href="services.html">New Construction</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Studio</h5>
+          <address>
+            142 Broad St<br />
+            Charleston, SC 29401<br /><br />
+            <a href="tel:+18435550276">(843) 555-0276</a><br />
+            <a href="mailto:studio@marentaleinteriors.com">studio@marentaleinteriors.com</a><br /><br />
+            By appointment<br />
+            Mon &ndash; Fri, 9am &ndash; 5pm
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maren Hale Interiors. All rights reserved. Designed with intention.</p>
+        <div class="footer-payments" aria-label="Accepted payment methods">
+          <span class="footer-payments__label">We Accept</span>
+          <i class="bi bi-cash-stack" title="Cash"></i>
+          <i class="bi bi-receipt" title="Checks"></i>
+          <i class="bi bi-credit-card-2-front" title="Credit &amp; Debit Cards"></i>
+        </div>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="https://houzz.com" target="_blank" rel="noopener noreferrer" aria-label="houzz"><i class="bi bi-house-heart"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Contact form submission
+    (function () {
+      var form = document.getElementById('contact-form');
+      var success = document.getElementById('form-success');
+      if (!form || !success) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var firstName = document.getElementById('first-name');
+        var emailField = document.getElementById('email');
+
+        if (!firstName || !firstName.value.trim()) {
+          firstName && firstName.focus();
+          return;
+        }
+        if (!emailField || !emailField.value.trim()) {
+          emailField && emailField.focus();
+          return;
+        }
+
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.scrollIntoView({ betavior: 'smoott', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

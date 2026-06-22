@@ -1,0 +1,1194 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Maren Hale Interiors Interior Design Charleston</title>
+    <meta
+      name="description"
+      content="Browse the Maren Hale Interiors portfolio  residential design projects across Charleston, SC and beyond. Living rooms, kitchens, bedrooms, outdoor spaces, and full-home transformations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Before/After Slider */
+      .ba-slider {
+        position: relative;
+        overflow: hidden;
+        cursor: ew-resize;
+        user-select: none;
+        border-radius: var(--radius);
+      }
+      .ba-slider img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .ba-img-before {
+        position: relative;
+        z-index: 1;
+      }
+      .ba-img-after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 2;
+      }
+      .ba-img-after img {
+        width: auto;
+        min-width: 100%;
+        max-width: none;
+      }
+      .ba-handle {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 3px;
+        height: 100%;
+        background: var(--color-ivory);
+        z-index: 3;
+        transform: translateX(-50%);
+      }
+      .ba-handle::before,
+      .ba-handle::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--color-ivory);
+        top: 50%;
+        margin-top: -22px;
+      }
+      .ba-handle::before {
+        box-shadow: 0 2px 12px rgba(42, 37, 32, 0.22);
+      }
+      .ba-handle::after {
+        width: 44px;
+        height: 44px;
+        background: var(--color-ivory)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M6 7l3-3M6 7l3 3M6 7h8M14 7l-3-3M14 7l-3 3' stroke='%232a2520' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          center/20px no-repeat;
+      }
+      .ba-badge {
+        position: absolute;
+        bottom: 1rem;
+        z-index: 4;
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        background: rgba(42, 37, 32, 0.65);
+        color: var(--color-ivory);
+        padding: 0.28rem 0.65rem;
+        border-radius: 2px;
+        pointer-events: none;
+        backdrop-filter: blur(4px);
+      }
+      .ba-badge--before {
+        left: 1rem;
+      }
+      .ba-badge--after {
+        right: 1rem;
+      }
+
+      /*  lightbox  */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(42, 37, 32, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        padding: 2rem;
+      }
+      .lightbox.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .lightbox img {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: var(--radius);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+      .lightbox__close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 44px;
+        height: 44px;
+        background: rgba(245, 240, 232, 0.12);
+        border: none;
+        border-radius: 50%;
+        color: var(--color-ivory);
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.25s ease;
+        font-family: var(--font-body);
+        line-height: 1;
+      }
+      .lightbox__close:hover {
+        background: rgba(245, 240, 232, 0.25);
+      }
+      .lightbox__nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        background: rgba(245, 240, 232, 0.1);
+        border: 1px solid rgba(245, 240, 232, 0.18);
+        border-radius: 50%;
+        color: var(--color-ivory);
+        font-size: 1.3rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease;
+        font-family: var(--font-body);
+        line-height: 1;
+        z-index: 10;
+      }
+      .lightbox__nav:hover {
+        background: rgba(245, 240, 232, 0.22);
+        border-color: rgba(245, 240, 232, 0.35);
+      }
+      .lightbox__nav--prev {
+        left: 1.5rem;
+      }
+      .lightbox__nav--next {
+        right: 1.5rem;
+      }
+      .lightbox__caption {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--color-ivory);
+        font-size: 0.82rem;
+        font-family: var(--font-body);
+        letter-spacing: 0.08em;
+        background: rgba(42, 37, 32, 0.7);
+        padding: 0.4rem 1rem;
+        border-radius: var(--radius);
+        pointer-events: none;
+        max-width: 80vw;
+        text-align: center;
+      }
+
+      /*  Case Study Modal  */
+      .case-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(42, 37, 32, 0.88);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        padding: 2rem;
+      }
+      .case-modal.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .case-modal__inner {
+        background: var(--color-ivory);
+        border-radius: var(--radius);
+        max-width: 800px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+      .case-modal__close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 36px;
+        height: 36px;
+        background: var(--color-stone);
+        border: none;
+        border-radius: 50%;
+        color: var(--color-ivory);
+        font-size: 1.3rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.25s ease;
+        font-family: var(--font-body);
+        line-height: 1;
+        z-index: 1;
+      }
+      .case-modal__close:hover {
+        background: var(--color-charcoal);
+      }
+      .case-modal__layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .case-modal__img-wrap {
+        overflow: hidden;
+        border-radius: var(--radius) 0 0 var(--radius);
+        min-height: 320px;
+      }
+      .case-modal__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .case-modal__content {
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .case-modal__tag {
+        display: inline-block;
+        font-size: 0.65rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-taupe);
+        margin-bottom: 0.6rem;
+      }
+      .case-modal__title {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: var(--color-charcoal);
+        margin: 0;
+        line-height: 1.25;
+      }
+      .case-modal__text {
+        font-size: 0.88rem;
+        line-height: 1.7;
+        color: var(--color-stone);
+        margin: 0;
+      }
+      @media (max-width: 640px) {
+        .case-modal__layout {
+          grid-template-columns: 1fr;
+        }
+        .case-modal__img-wrap {
+          min-height: 200px;
+          border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .case-modal__content {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-logo"
+          aria-label="Maren Hale Interiors  home"
+        >
+          Maren Hale <span>Interiors</span>
+        </a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html" class="active">Portfolio</a></li>
+          <li>
+            <a href="contact.html" class="nav-cta">Book a Consultation</a>
+          </li>
+        </ul>
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav id="nav-drawer" class="nav-drawer" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Portfolio</a>
+        <a href="contact.html">Book a Consultation</a>
+      </nav>
+    </nav>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero" aria-label="Portfolio page Hero">
+        <img
+          class="page-hero__bg"
+          src="./images/user32212-home-2486092_1920.jpg"
+          alt="Maren Hale Interiors  selected portfolio work"
+          fetchpriority="high"
+        />
+        <div class="page-hero__overlay" aria-hidden="true"></div>
+        <div class="page-hero__content">
+          <span class="eyebrow" style="color: rgba(245, 240, 232, 0.7)"
+            >Selected Work</span
+          >
+          <h1 style="color: var(--color-ivory)">Portfolio</h1>
+          <div
+            class="divider"
+            style="background: var(--color-taupe); margin: 1.5rem auto"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Gallery Filter + Masonry -->
+      <section class="gallery-filter" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section__header text-center reveal">
+            <span class="eyebrow">The Work</span>
+            <h2 id="gallery-heading">Rooms that tell a story</h2>
+            <div class="divider"></div>
+            <p>
+              Twelve years of projects, each one beginning with a conversation
+              and ending with a space that feels inevitable.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <nav class="filter-tabs" aria-label="Portfolio filter" role="tablist">
+            <button
+              class="filter-tab active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+            >
+              All
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="living-room"
+              role="tab"
+              aria-selected="false"
+            >
+              Living Room
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="kitchen"
+              role="tab"
+              aria-selected="false"
+            >
+              kitchen
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="bedroom"
+              role="tab"
+              aria-selected="false"
+            >
+              Bedroom
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="outdoor"
+              role="tab"
+              aria-selected="false"
+            >
+              Outdoor
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="full-home"
+              role="tab"
+              aria-selected="false"
+            >
+              Full home
+            </button>
+          </nav>
+
+          <!-- Masonry Grid -->
+          <div class="gallery-masonry" aria-label="Portfolio image gallery">
+            <div class="masonry-grid" id="masonry-grid">
+              <figure class="masonry-item" data-filter="living-room full-home">
+                <img
+                  src="./images/peterweideman-bedroom-5664221_1920.jpg"
+                  alt="The Avery House  Living Room"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Avery House Living Room
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="kitchen">
+                <img
+                  src="./images/erikawittlieb-kitchen-2174593_1920.jpg"
+                  alt="The Monroe kitchen  After Renovation"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Monroe kitchen After Renovation
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="bedroom">
+                <img
+                  src="./images/ahmadardity-fashion-show-1746596_1920.jpg"
+                  alt="Coastal Master Bedroom"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Coastal Master Bedroom
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="outdoor">
+                <img
+                  src="./images/f1digitals-woman-7607340_1920.jpg"
+                  alt="Charleston Garden Terrace"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Charleston Garden Terrace
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="living-room full-home">
+                <img
+                  src="./images/daniil_kondrashin-woman-9747618_1920.jpg"
+                  alt="The Sullivan Retreat  Great Room"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Sullivan Retreat Great Room
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="kitchen">
+                <img
+                  src="./images/newhouse-furniture-998265_1920.jpg"
+                  alt="Open-Concept kitchen and Dining"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Open-Concept kitchen &amp; Dining
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="bedroom full-home">
+                <img
+                  src="./images/blickpixel-couch-447484_1920.jpg"
+                  alt="The Avery House  Primary Suite"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Avery House Primary Suite
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="outdoor">
+                <img
+                  src="./images/sunriseforever-kitchen-4043098_1920.jpg"
+                  alt="Covered Outdoor Living Space"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Covered Outdoor Living Space
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="living-room">
+                <img
+                  src="./images/stubaileyphoto-bedroom-5772286_1920.jpg"
+                  alt="Mid-Century Modern Refresh  Living Room"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Mid-Century Modern Refresh Living Room
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="full-home">
+                <img
+                  src="./images/monoar_cgi_artist-room-1336497_1920.jpg"
+                  alt="The Monroe Penthouse  Full home"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Monroe Penthouse Full home
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="kitchen">
+                <img
+                  src="./images/lilitile-kitchen-9288111_1920.jpg"
+                  alt="Shaker kitchen with Sage Island"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Shaker kitchen with Sage Island
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="bedroom">
+                <img
+                  src="./images/homelaneinteriors-home-design-4167986_1920.jpg"
+                  alt="Guest Suite  Coastal Traditional"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Guest Suite Coastal Traditional
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="outdoor">
+                <img
+                  src="./images/clickerhappy-living-room-2732939_1920.jpg"
+                  alt="Poolside Outdoor Lounge"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Poolside Outdoor Lounge
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="kitchen full-home">
+                <img
+                  src="./images/4787421-interior-2685521_1920.jpg"
+                  alt="The Sullivan Retreat  kitchen"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  The Sullivan Retreat kitchen
+                </figcaption>
+              </figure>
+
+              <figure class="masonry-item" data-filter="living-room full-home">
+                <img
+                  src="./images/vinnyciro-living-room-581073_1920.jpg"
+                  alt="Downtown Charleston Loft"
+                  loading="lazy"
+                />
+                <figcaption class="masonry-item__label">
+                  Downtown Charleston Loft
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Before/After Sliders -->
+      <section class="before-after-section" aria-labelledby="ba-heading">
+        <div class="container">
+          <div class="section__header text-center reveal">
+            <span class="eyebrow">Transformation</span>
+            <h2 id="ba-heading">Before &amp; After</h2>
+            <div class="divider"></div>
+            <p>
+              Drag the divider to reveal the full scope of each transformation.
+            </p>
+          </div>
+
+          <div class="slider-grid">
+            <!-- BA Slider 1 -->
+            <div class="reveal" data-delay="0">
+              <div
+                class="ba-slider"
+                id="ba-slider-1"
+                aria-label="Before and after slider: the Monroe kitchen"
+                role="img"
+              >
+                <div class="ba-img-before">
+                  <img
+                    src="./images/clickerhappy-living-room-2732939_1920.jpg"
+                    alt="The Monroe kitchen  before renovation"
+                  />
+                </div>
+                <div class="ba-img-after" id="ba-after-1">
+                  <img
+                    src="./images/vinnyciro-living-room-581073_1920.jpg"
+                    alt="The Monroe kitchen  after renovation"
+                  />
+                </div>
+                <div
+                  class="ba-handle"
+                  id="ba-handle-1"
+                  aria-hidden="true"
+                ></div>
+                <span class="ba-badge ba-badge--before" aria-hidden="true"
+                  >Before</span
+                >
+                <span class="ba-badge ba-badge--after" aria-hidden="true"
+                  >After</span
+                >
+              </div>
+              <div class="slider-info">
+                <h3>The Monroe kitchen Before &amp; After</h3>
+                <p>
+                  A galley kitchen transformed into an open-concept living space
+                  through surgical structural work and a palette of sage,
+                  quartzite, and unlacquered brass.
+                </p>
+              </div>
+            </div>
+
+            <!-- BA Slider 2 -->
+            <div class="reveal" data-delay="1">
+              <div
+                class="ba-slider"
+                id="ba-slider-2"
+                aria-label="Before and after slider: the Avery House Living Room"
+                role="img"
+              >
+                <div class="ba-img-before">
+                  <img
+                    src="./images/homelaneinteriors-home-design-4167986_1920.jpg"
+                    alt="The Avery House Living Room  before redesign"
+                  />
+                </div>
+                <div class="ba-img-after" id="ba-after-2">
+                  <img
+                    src="./images/4787421-interior-2685521_1920.jpg"
+                    alt="The Avery House Living Room  after redesign"
+                  />
+                </div>
+                <div
+                  class="ba-handle"
+                  id="ba-handle-2"
+                  aria-hidden="true"
+                ></div>
+                <span class="ba-badge ba-badge--before" aria-hidden="true"
+                  >Before</span
+                >
+                <span class="ba-badge ba-badge--after" aria-hidden="true"
+                  >After</span
+                >
+              </div>
+              <div class="slider-info">
+                <h3>The Avery House Living Room Before &amp; After</h3>
+                <p>
+                  A 4,200 sq ft Ansonborough home returned to its 1920s
+                  character original heart-pine floors restored, layers stripped
+                  back, and a palette anchored by a single antique rug.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Studies -->
+      <section
+        class="case-studies-section"
+        aria-labelledby="case-studies-heading"
+      >
+        <div class="container">
+          <div class="section__header text-center reveal">
+            <span class="eyebrow">Project Stories</span>
+            <h2 id="case-studies-heading">Behind the work</h2>
+            <div class="divider"></div>
+            <p>Every project has a story. Here are three of our favourites.</p>
+          </div>
+
+          <div class="case-study-grid">
+            <article class="case-study-card reveal" data-delay="0">
+              <div class="case-study-card__img-wrap">
+                <img
+                  class="case-study-card__img"
+                  src="./images/homelaneinteriors-home-design-4167986_1920.jpg"
+                  alt="The Avery House  Ansonborough, Charleston"
+                  loading="lazy"
+                />
+              </div>
+              <div class="case-study-card__body">
+                <span class="case-study-card__tag"
+                  >Living Room &middot; Full home</span
+                >
+                <h3>The Avery House</h3>
+                <p>
+                  A 4,200 sq ft Ansonborough home transformed over five Months.
+                  the clients wanted to honor the home's 1920s bones while
+                  making it feel completely current. We stripped back layers of
+                  renovation, restored the original heart-pine floors, and built
+                  a palette around a single antique rug found at an estate sale.
+                  the result: a home that feels as thought it has always looked
+                  exactly this way.
+                </p>
+              </div>
+            </article>
+
+            <article class="case-study-card reveal" data-delay="1">
+              <div class="case-study-card__img-wrap">
+                <img
+                  class="case-study-card__img"
+                  src="./images/clickerhappy-living-room-2732939_1920.jpg"
+                  alt="The Monroe kitchen  custom sage cabinetry and quartzite"
+                  loading="lazy"
+                />
+              </div>
+              <div class="case-study-card__body">
+                <span class="case-study-card__tag"
+                  >kitchen &middot; Renovation</span
+                >
+                <h3>The Monroe kitchen</h3>
+                <p>
+                  A galley kitchen that fought its owners for years. By removing
+                  one non-load-bearing wall and extending the footprint by six
+                  feet, we created an open-concept kitchen and dining space with
+                  custom sage cabinetry, quartzite counters, and an unlacquered
+                  brass faucet that will only get better with age.
+                </p>
+              </div>
+            </article>
+
+            <article class="case-study-card reveal" data-delay="2">
+              <div class="case-study-card__img-wrap">
+                <img
+                  class="case-study-card__img"
+                  src="./images/4787421-interior-2685521_1920.jpg"
+                  alt="The Sullivan Retreat  Sullivan's Island vacation home"
+                  loading="lazy"
+                />
+              </div>
+              <div class="case-study-card__body">
+                <span class="case-study-card__tag"
+                  >Full home &middot; Coastal</span
+                >
+                <h3>The Sullivan Retreat</h3>
+                <p>
+                  A vacation home on Sullivan's Island that needed to feel like
+                  an escape without becoming a cliche. We chose natural linen,
+                  woven rattan, and bleached oak in a palette that shifts with
+                  the light throughout the day. Every piece was sustainably
+                  sourced. Every surface was chosen to age gracefully.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section" aria-labelledby="gallery-cta-heading">
+        <div class="container--narrow">
+          <span class="eyebrow" style="color: rgba(245, 240, 232, 0.7)"
+            >Your home Next</span
+          >
+          <h2 id="gallery-cta-heading">
+            Every project starts with a single conversation.
+          </h2>
+          <p>
+            We'd love to hear about your space and what you're hoping to create
+            in it.
+          </p>
+          <a href="contact.html" class="btn btn--cta">Book a Consultation</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="footer-brand__logo">Maren Hale Interiors</span>
+            <p>
+              A Charleston-based studio designing residential spaces that are
+              beautiful by intention and personal by nature. Virtual design
+              available nationwide.
+            </p>
+            <span class="footer-brand__press"
+              >As seen in Southern Living &middot; Architectural Digest &middot;
+              Charleston Magazine</span
+            >
+          </div>
+          <div class="footer-col">
+            <h5>Navigate</h5>
+            <ul role="list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="gallery.html">Portfolio</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Services</h5>
+            <ul role="list">
+              <li><a href="services.html">Full-Service Design</a></li>
+              <li><a href="services.html">Single Room Refresh</a></li>
+              <li><a href="services.html">Virtual Consultations</a></li>
+              <li><a href="services.html">Furniture &amp; Art Sourcing</a></li>
+              <li><a href="services.html">New Construction</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Studio</h5>
+            <address>
+              142 Broad St<br />
+              Charleston, SC 29401<br /><br />
+              <a href="tel:+18435550276">(843) 555-0276</a><br />
+              <a href="mailto:studio@marentaleinteriors.com"
+                >studio@marentaleinteriors.com</a
+              ><br /><br />
+              By appointment<br />
+              Mon &ndash; Fri, 9am &ndash; 5pm
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Maren Hale Interiors. All rights reserved. Designed with
+            intention.
+          </p>
+          <div class="footer-payments" aria-label="Accepted payment methods">
+            <span class="footer-payments__label">We Accept</span>
+            <i class="bi bi-cash-stack" title="Cash"></i>
+            <i class="bi bi-receipt" title="Checks"></i>
+            <i
+              class="bi bi-credit-card-2-front"
+              title="Credit &amp; Debit Cards"
+            ></i>
+          </div>
+          <div class="footer-social" aria-label="Social media links">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a
+              href="https://pinterest.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pinterest"
+              ><i class="bi bi-pinterest"></i
+            ></a>
+            <a
+              href="https://houzz.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="houzz"
+              ><i class="bi bi-house-heart"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!--  lightbox  -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+    >
+      <button
+        class="lightbox__close"
+        id="lightbox-close"
+        aria-label="Close lightbox"
+      >
+        &times;
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--prev"
+        id="lightbox-prev"
+        aria-label="Previous image"
+      >
+        &larr;
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--next"
+        id="lightbox-next"
+        aria-label="Next image"
+      >
+        &rarr;
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <span class="lightbox__caption" id="lightbox-caption"></span>
+    </div>
+
+    <!--  Case Study Modal  -->
+    <div
+      class="case-modal"
+      id="case-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project story"
+    >
+      <div class="case-modal__inner">
+        <button
+          class="case-modal__close"
+          id="case-modal-close"
+          aria-label="Close story"
+        >
+          &times;
+        </button>
+        <div class="case-modal__layout">
+          <div class="case-modal__img-wrap">
+            <img class="case-modal__img" id="case-modal-img" src="" alt="" />
+          </div>
+          <div class="case-modal__content">
+            <span class="case-modal__tag" id="case-modal-tag"></span>
+            <h2 class="case-modal__title" id="case-modal-title"></h2>
+            <div class="divider" style="margin: 1rem 0 1.25rem"></div>
+            <p class="case-modal__text" id="case-modal-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+      //  Gallery Filter
+      (function () {
+        var tabs = document.querySelectorAll(".filter-tab");
+        var items = document.querySelectorAll(".masonry-item");
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+              t.classList.remove("active");
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+
+            var filter = tab.dataset.filter;
+            items.forEach(function (item) {
+              if (filter === "all") {
+                item.classList.remove("hidden");
+              } else {
+                var filters = item.dataset.filter || "";
+                if (filters.split(" ").indexOf(filter) !== -1) {
+                  item.classList.remove("hidden");
+                } else {
+                  item.classList.add("hidden");
+                }
+              }
+            });
+          });
+        });
+      })();
+
+      //  lightbox
+      (function () {
+        var lightbox = document.getElementById("lightbox");
+        var lightboxImg = document.getElementById("lightbox-img");
+        var lightboxCaption = document.getElementById("lightbox-caption");
+        var lightboxClose = document.getElementById("lightbox-close");
+        var lightboxPrev = document.getElementById("lightbox-prev");
+        var lightboxNext = document.getElementById("lightbox-next");
+        if (!lightbox || !lightboxImg || !lightboxClose) return;
+
+        var currentIndex = -1;
+
+        function getVisibleItems() {
+          return document.querySelectorAll(".masonry-item:not(.hidden)");
+        }
+
+        function openlightbox(index) {
+          var items = getVisibleItems();
+          if (!items.length || index < 0 || index >= items.length) return;
+          currentIndex = index;
+          var item = items[currentIndex];
+          var img = item.querySelector("img");
+          var captionEl = item.querySelector(".masonry-item__label");
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = captionEl ? captionEl.textContent : "";
+          lightboxCaption.textContent = captionEl ? captionEl.textContent : "";
+          lightbox.classList.add("open");
+          document.body.style.overflow = "hidden";
+          if (lightboxPrev)
+            lightboxPrev.style.display = items.length > 1 ? "" : "none";
+          if (lightboxNext)
+            lightboxNext.style.display = items.length > 1 ? "" : "none";
+        }
+
+        function navigate(dir) {
+          var items = getVisibleItems();
+          if (items.length < 2) return;
+          var next = currentIndex + dir;
+          if (next < 0) next = items.length - 1;
+          if (next >= items.length) next = 0;
+          openlightbox(next);
+        }
+
+        function closelightbox() {
+          lightbox.classList.remove("open");
+          document.body.style.overflow = "";
+          currentIndex = -1;
+        }
+
+        document.querySelectorAll(".masonry-item").forEach(function (item) {
+          item.addEventListener("click", function () {
+            var items = getVisibleItems();
+            var index = Array.prototype.indexOf.call(items, item);
+            if (index !== -1) openlightbox(index);
+          });
+        });
+
+        lightboxClose.addEventListener("click", closelightbox);
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closelightbox();
+        });
+        if (lightboxPrev)
+          lightboxPrev.addEventListener("click", function () {
+            navigate(-1);
+          });
+        if (lightboxNext)
+          lightboxNext.addEventListener("click", function () {
+            navigate(1);
+          });
+        document.addEventListener("keydown", function (e) {
+          if (!lightbox.classList.contains("open")) return;
+          if (e.key === "Escape") {
+            closelightbox();
+          } else if (e.key === "ArrowLeft") {
+            navigate(-1);
+            e.preventDefault();
+          } else if (e.key === "ArrowRight") {
+            navigate(1);
+            e.preventDefault();
+          }
+        });
+      })();
+
+      //  Before/After Sliders
+      (function () {
+        function initSlider(sliderId, afterId, handleId) {
+          var slider = document.getElementById(sliderId);
+          var after = document.getElementById(afterId);
+          var handle = document.getElementById(handleId);
+          if (!slider || !after || !handle) return;
+
+          var isDragging = false;
+
+          function setPosition(x) {
+            var rect = slider.getBoundingClientRect();
+            var pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+            var pxPct = (pct * 100).toFixed(2) + "%";
+            after.style.width = pxPct;
+            handle.style.left = pxPct;
+          }
+
+          slider.addEventListener("mousedown", function (e) {
+            isDragging = true;
+            setPosition(e.clientX);
+            e.preventDefault();
+          });
+          window.addEventListener("mousemove", function (e) {
+            if (!isDragging) return;
+            setPosition(e.clientX);
+          });
+          window.addEventListener("mouseup", function () {
+            isDragging = false;
+          });
+
+          slider.addEventListener(
+            "touchstart",
+            function (e) {
+              isDragging = true;
+              setPosition(e.touches[0].clientX);
+            },
+            { passive: true },
+          );
+          window.addEventListener(
+            "touchmove",
+            function (e) {
+              if (!isDragging) return;
+              setPosition(e.touches[0].clientX);
+            },
+            { passive: true },
+          );
+          window.addEventListener("touchend", function () {
+            isDragging = false;
+          });
+        }
+
+        initSlider("ba-slider-1", "ba-after-1", "ba-handle-1");
+        initSlider("ba-slider-2", "ba-after-2", "ba-handle-2");
+      })();
+
+      //  Case Study Modal
+      (function () {
+        var modal = document.getElementById("case-modal");
+        var modalImg = document.getElementById("case-modal-img");
+        var modalTag = document.getElementById("case-modal-tag");
+        var modalTitle = document.getElementById("case-modal-title");
+        var modalText = document.getElementById("case-modal-text");
+        var modalClose = document.getElementById("case-modal-close");
+        if (!modal || !modalClose) return;
+
+        function openCaseStory(card) {
+          var img = card.querySelector(".case-study-card__img");
+          var tag = card.querySelector(".case-study-card__tag");
+          var title = card.querySelector("h3");
+          var text = card.querySelector("p");
+          if (modalImg && img) {
+            modalImg.src = img.src.replace("/600/", "/800/");
+            modalImg.alt = img.alt;
+          }
+          if (modalTag && tag) modalTag.textContent = tag.textContent;
+          if (modalTitle && title) modalTitle.textContent = title.textContent;
+          if (modalText && text) modalText.textContent = text.textContent;
+          modal.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeCaseStory() {
+          modal.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll(".case-study-card").forEach(function (card) {
+          card.addEventListener("click", function () {
+            openCaseStory(card);
+          });
+        });
+
+        modalClose.addEventListener("click", closeCaseStory);
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeCaseStory();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!modal.classList.contains("open")) return;
+          if (e.key === "Escape") closeCaseStory();
+        });
+      })();
+    </script>
+  </body>
+</html>
