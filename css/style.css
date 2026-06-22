@@ -832,10 +832,26 @@ p {
   max-width: none;
 }
 
+/* Bio grid (about page) */
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  padding: 2rem 0;
+}
+
 /* Philosophy */
 .philosophy-section {
   padding: var(--section-pad);
   background: var(--color-light);
+}
+
+.philosophy-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
 }
 
 .philosophy-grid {
@@ -1856,7 +1872,9 @@ p {
   .about-hero__img    { height: 50vh; }
   .about-hero__text   { padding: 3.5rem 2rem; }
 
+  .bio-grid           { grid-template-columns: 1fr; gap: 2rem; }
   .philosophy-grid    { grid-template-columns: 1fr; gap: 2rem; }
+  .philosophy-grid-three { grid-template-columns: 1fr; gap: 1.5rem; }
   .team-grid          { grid-template-columns: 1fr 1fr; }
   .press-list         { grid-template-columns: 1fr; }
 
